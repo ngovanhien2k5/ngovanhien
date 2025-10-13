@@ -83,6 +83,11 @@
             justify-content: center;
             font-size: 60px;
             font-weight: bold;
+            object-fit: cover;
+        }
+        
+        img.profile-img {
+            display: block;
         }
 
         @keyframes float {
@@ -317,7 +322,8 @@
     <div class="container">
         <header class="header">
             <div class="header-content">
-                <div class="profile-img" href="https://github.com/ngovanhien2k5/ngovanhien.github.io/blob/main/profileprofile.html">NH</div>
+                <img src="https://raw.githubusercontent.com/ngovanhien2k5/ngovanhien.github.io/main/profile.png" alt="Ngô Văn Hiền" class="profile-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <div class="profile-img" style="display:none;">NH</div>
                 <h1>NGÔ VĂN HIỀN</h1>
                 <div class="subtitle">🛡️ Sinh viên An ninh mạng</div>
                 <div class="student-info">Năm thứ 3 | Đam mê Bảo mật & Công nghệ</div>
@@ -332,14 +338,14 @@
                         <div class="icon">📧</div>
                         <div>
                             <strong>Email</strong><br>
-                            hiennv.23ns@vku.udn.vn
+                            hien.nv@student.edu.vn
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="icon">📱</div>
                         <div>
                             <strong>Điện thoại</strong><br>
-                            +84 393 492 064
+                            +84 123 456 789
                         </div>
                     </div>
                     <div class="contact-item">
@@ -353,14 +359,14 @@
                         <div class="icon">💼</div>
                         <div>
                             <strong>LinkedIn</strong><br>
-                            linkedin.com/in/hi%E1%BB%81n-ng%C3%B4-v%C4%83n-32150b283/
+                            linkedin.com/in/ngovanhien
                         </div>
                     </div>
                     <div class="contact-item">
                         <div class="icon">🐙</div>
                         <div>
                             <strong>GitHub</strong><br>
-                            github.com/ngovanhien2k5
+                            github.com/ngovanhien
                         </div>
                     </div>
                 </div>
@@ -432,14 +438,14 @@
                 <div class="section">
                     <h2 class="section-title">Học vấn</h2>
                     <div class="experience-item">
-                        <div class="item-title">Kĩ sư An ninh mạng</div>
-                        <div class="item-meta">Đại học Công nghệ Thông tin và Truyền thông Việt Hàn | 2023 - 2028 </div>
+                        <div class="item-title">Cử nhân An ninh mạng</div>
+                        <div class="item-meta">Đại học Công nghệ Thông tin | 2023 - 2027 (dự kiến)</div>
                         <div class="item-description">
-                            <!-- <strong>GPA: 3.5/4.0</strong> -->
+                            <strong>GPA: 3.5/4.0</strong>
                             <ul>
                                 <li>Các môn học chính: Bảo mật mạng, Mật mã học, Kiểm thử xâm nhập, Phân tích mã độc, Forensics</li>
                                 <li>Tham gia CLB An ninh mạng trường</li>
-                                <!-- <li>Đạt học bổng khuyến khích học tập 2 học kỳ liên tiếp</li> -->
+                                <li>Đạt học bổng khuyến khích học tập 2 học kỳ liên tiếp</li>
                             </ul>
                         </div>
                     </div>
@@ -448,40 +454,54 @@
                 <div class="section">
                     <h2 class="section-title">Dự án & Nghiên cứu</h2>
                     <div class="project-item">
-                        <div class="item-title">Ứng dụng social</div>
-                        <div class="item-meta">Dự án cá nhân </div>
+                        <div class="item-title">🔐 Hệ thống phát hiện xâm nhập IDS</div>
+                        <div class="item-meta">Dự án cá nhân | Tháng 8/2024 - Tháng 10/2024</div>
                         <div class="item-description">
-                            Xây dựng ứng dụng social có thể đăng video hình ảnh và livestream.
+                            Xây dựng hệ thống phát hiện xâm nhập sử dụng Machine Learning để nhận diện các mẫu tấn công bất thường.
                             <ul>
-                                <li>Sử dụng kotlin,...</li>
+                                <li>Sử dụng Python, Scikit-learn và Snort</li>
+                                <li>Đạt độ chính xác 94% trong việc phát hiện tấn công DDoS</li>
+                                <li>Tích hợp cảnh báo real-time qua Telegram bot</li>
                             </ul>
                         </div>
                     </div>
 
                     <div class="project-item">
-                        <div class="item-title">🌐 Ứng dụng nhắn tin</div>
-                        <div class="item-meta">Đồ án nhóm </div>
+                        <div class="item-title">🌐 Ứng dụng Vulnerability Scanner</div>
+                        <div class="item-meta">Đồ án nhóm | Tháng 3/2024 - Tháng 6/2024</div>
                         <div class="item-description">
-                            Phát triển ứng dụng nhắn tin bảo mật end-to-end sử dụng giao thức Signal.
+                            Phát triển công cụ quét lỗ hổng bảo mật web application tự động.
                             <ul>
-                                <li>Sử dụng Java và Signal Protocol</li>
-                                <li>Giao diện ứng dụng hiển thị kết quả chính xác</li>
+                                <li>Phát hiện các lỗ hổng: SQL Injection, XSS, CSRF, Directory Traversal</li>
+                                <li>Giao diện web dashboard hiển thị kết quả quét</li>
                                 <li>Xuất báo cáo chi tiết theo format PDF</li>
                             </ul>
                         </div>
                     </div>
 
-                    
+                    <div class="project-item">
+                        <div class="item-title">🔒 Mô phỏng tấn công Man-in-the-Middle</div>
+                        <div class="item-meta">Nghiên cứu | Tháng 11/2024</div>
+                        <div class="item-description">
+                            Nghiên cứu và mô phỏng các kỹ thuật tấn công MITM trong môi trường lab.
+                            <ul>
+                                <li>Sử dụng Ettercap, Wireshark để phân tích traffic</li>
+                                <li>Đề xuất các biện pháp phòng chống hiệu quả</li>
+                                <li>Trình bày kết quả tại seminar khoa</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
 
                 <div class="section">
                     <h2 class="section-title">Chứng chỉ & Thành tích</h2>
                     <div class="experience-item">
                         <div class="item-description">
                             <div>
-                                <!-- <span class="badge">🏆 </span>
-                                <span class="badge">📜 </span>
-                                <span class="badge">🎯 </span>
-                                <span class="badge">⭐ </span> -->
+                                <span class="badge">🏆 Top 15 CTF Competition 2024</span>
+                                <span class="badge">📜 CompTIA Security+ (đang học)</span>
+                                <span class="badge">🎯 HackerRank Python Certificate</span>
+                                <span class="badge">⭐ Best Project Award</span>
                             </div>
                         </div>
                     </div>
