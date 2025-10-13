@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV - Ngô Văn Hiền | Sinh viên An ninh mạng</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 15s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 5px solid white;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: float 3s ease-in-out infinite;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            font-weight: bold;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .student-info {
+            font-size: 1.1em;
+            opacity: 0.85;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px;
+            border-right: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            color: #1e3c72;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #764ba2;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2a5298;
+        }
+
+        .skill-bar {
+            background: #e9ecef;
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            transition: width 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-level::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .experience-item, .project-item {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .experience-item:hover, .project-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .item-title {
+            font-size: 1.4em;
+            color: #1e3c72;
+            margin-bottom: 8px;
+        }
+
+        .item-meta {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+
+        .item-description {
+            line-height: 1.7;
+            color: #444;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .language-item {
+            background: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #764ba2;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .sidebar {
+                border-right: none;
+                border-bottom: 3px solid #667eea;
+            }
+        }
+
+        .footer {
+            background: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <div class="profile-img">NH</div>
+                <h1>NGÔ VĂN HIỀN</h1>
+                <div class="subtitle">🛡️ Sinh viên An ninh mạng</div>
+                <div class="student-info">Năm thứ 3 | Đam mê Bảo mật & Công nghệ</div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="section">
+                    <h2 class="section-title">Thông tin liên hệ</h2>
+                    <div class="contact-item">
+                        <div class="icon">📧</div>
+                        <div>
+                            <strong>Email</strong><br>
+                            hiennv.23ns@vku.udn.vn
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📱</div>
+                        <div>
+                            <strong>Điện thoại</strong><br>
+                            +84 393 492 064
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">📍</div>
+                        <div>
+                            <strong>Địa chỉ</strong><br>
+                            Đà Nẵng, Việt Nam
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">💼</div>
+                        <div>
+                            <strong>LinkedIn</strong><br>
+                            linkedin.com/in/hi%E1%BB%81n-ng%C3%B4-v%C4%83n-32150b283/
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="icon">🐙</div>
+                        <div>
+                            <strong>GitHub</strong><br>
+                            github.com/ngovanhien2k5
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Kỹ năng chuyên môn</h2>
+                    <div class="skill-item">
+                        <div class="skill-name">Network Security</div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Penetration Testing</div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 80%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Python/Scripting</div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Linux/Unix Systems</div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Cryptography</div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">Web Security</div>
+                        <div class="skill-bar">
+                            <div class="skill-level" style="width: 82%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Ngôn ngữ</h2>
+                    <div class="language-item">
+                        <strong>Tiếng Việt</strong><br>
+                        <small>Bản ngữ</small>
+                    </div>
+                    <div class="language-item">
+                        <strong>Tiếng Anh</strong><br>
+                        <small>Trung cấp - B1</small>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="content">
+                <div class="section">
+                    <h2 class="section-title">Giới thiệu</h2>
+                    <p class="item-description">
+                        Sinh viên năm thứ 3 ngành An ninh mạng với niềm đam mê mãnh liệt về bảo mật thông tin và công nghệ. 
+                        Có kiến thức vững chắc về các phương pháp tấn công và phòng thủ mạng, kinh nghiệm thực hành với các 
+                        công cụ bảo mật phổ biến. Mong muốn áp dụng kiến thức đã học vào thực tế và đóng góp vào việc bảo vệ 
+                        an ninh không gian mạng Việt Nam.
+                    </p>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Học vấn</h2>
+                    <div class="experience-item">
+                        <div class="item-title">Kĩ sư An ninh mạng</div>
+                        <div class="item-meta">Đại học Công nghệ Thông tin và Truyền thông Việt Hàn | 2023 - 2028 </div>
+                        <div class="item-description">
+                            <!-- <strong>GPA: 3.5/4.0</strong> -->
+                            <ul>
+                                <li>Các môn học chính: Bảo mật mạng, Mật mã học, Kiểm thử xâm nhập, Phân tích mã độc, Forensics</li>
+                                <li>Tham gia CLB An ninh mạng trường</li>
+                                <!-- <li>Đạt học bổng khuyến khích học tập 2 học kỳ liên tiếp</li> -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Dự án & Nghiên cứu</h2>
+                    <div class="project-item">
+                        <div class="item-title">Ứng dụng social</div>
+                        <div class="item-meta">Dự án cá nhân </div>
+                        <div class="item-description">
+                            Xây dựng ứng dụng social có thể đăng video hình ảnh và livestream.
+                            <ul>
+                                <li>Sử dụng kotlin,...</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="project-item">
+                        <div class="item-title">🌐 Ứng dụng nhắn tin</div>
+                        <div class="item-meta">Đồ án nhóm </div>
+                        <div class="item-description">
+                            Phát triển ứng dụng nhắn tin bảo mật end-to-end sử dụng giao thức Signal.
+                            <ul>
+                                <li>Sử dụng Java và Signal Protocol</li>
+                                <li>Giao diện ứng dụng hiển thị kết quả chính xác</li>
+                                <li>Xuất báo cáo chi tiết theo format PDF</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    
+
+                <div class="section">
+                    <h2 class="section-title">Chứng chỉ & Thành tích</h2>
+                    <div class="experience-item">
+                        <div class="item-description">
+                            <div>
+                                <!-- <span class="badge">🏆 </span>
+                                <span class="badge">📜 </span>
+                                <span class="badge">🎯 </span>
+                                <span class="badge">⭐ </span> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Công cụ & Công nghệ</h2>
+                    <div class="experience-item">
+                        <div class="item-description">
+                            <strong>Security Tools:</strong> Kali Linux, Metasploit, Burp Suite, Nmap, Wireshark, OWASP ZAP<br><br>
+                            <strong>Programming:</strong> Python, Bash, C/C++, JavaScript<br><br>
+                            <strong>Frameworks:</strong> Django, Flask, React (cơ bản)<br><br>
+                            <strong>Database:</strong> MySQL, PostgreSQL, MongoDB<br><br>
+                            <strong>Other:</strong> Git, Docker, Virtual Machines, Splunk
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section">
+                    <h2 class="section-title">Sở thích</h2>
+                    <div class="experience-item">
+                        <div class="item-description">
+                            🎮 Tham gia CTF Competitions | 📚 Đọc về Cybersecurity News | 💻 Coding & Automation | 
+                            🏃 Chạy bộ | 🎵 Nghe nhạc | 🌐 Tìm hiểu Bug Bounty Programs
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p>© 2025 Ngô Văn Hiền | Cybersecurity Enthusiast | Made with 💙 for security</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillLevels = document.querySelectorAll('.skill-level');
+            skillLevels.forEach(skill => {
+                const width = skill.style.width;
+                skill.style.width = '0';
+                setTimeout(() => {
+                    skill.style.width = width;
+                }, 100);
+            });
+
+            const sections = document.querySelectorAll('.section');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateX(0)';
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
